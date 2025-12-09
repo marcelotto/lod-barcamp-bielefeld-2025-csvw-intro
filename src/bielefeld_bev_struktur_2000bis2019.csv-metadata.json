@@ -1,0 +1,84 @@
+{
+    "@context": "http://www.w3.org/ns/csvw",
+    "url": "bielefeld_bev_struktur_2000bis2019-sample.csv",
+    "dialect": {
+        "delimiter": ";",
+        "encoding": "utf-8",
+        "header": true
+    },
+    "dc:title": "Bevölkerungsstruktur Stadt Bielefeld 2000-2019",
+    "dc:description": "Einwohnerzahl nach Statistischen Bezirken, Geschlecht und Altersgruppen",
+    "dc:license": {
+        "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "dc:publisher": {
+        "@type": "schema:Organization",
+        "schema:name": "Stadt Bielefeld, Presseamt/Statistikstelle",
+        "schema:url": "https://service.bielefeld.de/detail/-/vr-bis-detail/einrichtung/534651/show"
+    },
+    "tableSchema": {
+        "aboutUrl": "http://data.bielefeld.de/statistics/population/{stat_id}/{stichtag}/{geschlecht}/{altersgruppen4}",
+        "columns": [
+            {
+                "titles": "stichtag",
+                "dc:description": "Datum der Erhebung im Format TTMMJJJJ",
+                "datatype": {"base": "date", "format": "ddMMyyyy"},
+                "propertyUrl": "http://purl.org/linked-data/sdmx/2009/dimension#refPeriod"
+            },
+            {
+                "titles": "stad_name",
+                "suppressOutput": true
+            },
+            {
+                "titles": "stad_id_k",
+                "suppressOutput": true
+            },
+            {
+                "titles": "stat_name",
+                "suppressOutput": true
+            },
+            {
+                "titles": "stat_id",
+                "datatype": "string",
+                "propertyUrl": "http://purl.org/linked-data/sdmx/2009/dimension#refArea",
+                "valueUrl": "http://data.bielefeld.de/area/{stat_id}"
+            },
+            {
+                "titles": "stat_id_k",
+                "suppressOutput": true
+            },
+            {
+                "titles": "geschlecht",
+                "dc:description": "1: männlich, 2: weiblich, 3: gesamt",
+                "datatype": {
+                    "base": "integer",
+                    "minimum": 1,
+                    "maximum": 3
+                },
+                "propertyUrl": "http://purl.org/linked-data/sdmx/2009/dimension#sex",
+                "valueUrl": "http://data.bielefeld.de/code/sex/{geschlecht}"
+            },
+            {
+                "titles": "altersgruppen4",
+                "dc:description": "1: unter 18, 2: 18-64, 3: 65-79, 4: 80+",
+                "datatype": {
+                    "base": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                },
+                "propertyUrl": "http://data.bielefeld.de/dimension/ageGroup",
+                "valueUrl": "http://data.bielefeld.de/code/ageGroup/{altersgruppen4}"
+            },
+            {
+                "titles": "einwohnerzahl",
+                "datatype": "integer",
+                "propertyUrl": "http://purl.org/linked-data/sdmx/2009/measure#obsValue"
+            },
+            {
+                "virtual": true,
+                "propertyUrl": "rdf:type",
+                "valueUrl": "http://purl.org/linked-data/cube#Observation"
+            }
+        ]
+    }
+}
